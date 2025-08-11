@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> BCH Folder Downloader</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Download BCH Folder from RATING SERVER</h1>
+
+        <div class="mb-4">
+            <label for="folderName" class="block text-gray-700 text-sm font-semibold mb-2">
+                Enter BCH Folder Name :
+            </label>
+            <input
+                type="text"
+                id="folderName"
+                name="folderName"
+                placeholder="e.g., BCH343405"
+                class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+            >
+        </div>
+
+        <button
+            id="downloadButton"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 transform hover:scale-105"
+        >
+            Download Folder as ZIP
+        </button>
+
+        <p id="message" class="mt-4 text-center text-sm text-gray-600"></p>
+    </div>
+
+    <script>
+        document.getElementById('downloadButton').addEventListener('click', function() {
+            const folderName = document.getElementById('folderName').value.trim();
+            const messageElement = document.getElementById('message');
+
+            if (!folderName) {
+                messageElement.textContent = "Please enter a folder name.";
+                messageElement.className = "mt-4 text-center text-sm text-red-600";
+                return;
+            }
+
+            messageElement.textContent = "Preparing your download, please wait...";
+            messageElement.className = "mt-4 text-center text-sm text-blue-600";
+            document.getElementById('downloadButton').disabled = true;
+
+            // Construct the URL to your JSP page
+            // Make sure this path matches where you deploy downloadFolder.jsp
+            const jspUrl = 'downloadFolder.jsp?folderName=' + encodeURIComponent(folderName);
+
+            fetch(jspUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        return response.text().then(text => { throw new Error(text) });
+                    }
+                    // Get filename from Content-Disposition header if available
+                    const contentDisposition = response.headers.get('Content-Disposition');
+                    let filename = folderName + '.zip'; // Default filename
+                    if (contentDisposition && contentDisposition.indexOf('attachment') !== -1) {
+                        const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
+                        if (filenameMatch && filenameMatch[1]) {
+                            filename = filenameMatch[1];
+                        }
+                    }
+
+                    return response.blob().then(blob => {
+                        // Create a link element
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = filename; // Set the download filename
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        window.URL.revokeObjectURL(url); // Clean up the URL object
+
+                        messageElement.textContent = "Download initiated successfully!";
+                        messageElement.className = "mt-4 text-center text-sm text-green-600";
+                    });
+                })
+                .catch(error => {
+                    console.error('Download error:', error);
+                    messageElement.textContent = `Error: ${error.message || 'Could not download the folder.'}`;
+                    messageElement.className = "mt-4 text-center text-sm text-red-600";
+                })
+                .finally(() => {
+                    document.getElementById('downloadButton').disabled = false;
+                });
+        });
+    </script>
+</body>
+</html>
+

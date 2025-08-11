@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+        header {
+            background-color: #0078D7;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 1rem;
+            padding: 2rem;
+            text-align: center;
+            width: 280px;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card a {
+            text-decoration: none;
+            color: white;
+            background-color: #0078D7;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        @media (max-width: 600px) {
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Utility Dashboard</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>BCH Folder Download</h2>
+            <p>Download BCH folder as a ZIP file.</p>
+            <a href="BCHdownload.html">Open</a>
+        </div>
+        <div class="card">
+            <h2>Update Request Status</h2>
+            <p>Update the status of a request in the database.</p>
+            <a href="updateStatus.jsp">Open</a>
+        </div>
+        <div class="card">
+            <h2>Update VPN Mapping</h2>
+            <p>Insert or update directory number and VPN mapping.</p>
+            <a href="UpdateVpn.jsp">Open</a>
+        </div>
+    </div>
+</body>
+</html>
+
